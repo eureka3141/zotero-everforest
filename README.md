@@ -29,13 +29,12 @@
 1. **安装并启用 Ethereal Style**，确保其 **PDF 样式（PDFStyles）** 功能处于开启状态。
 2. **自动初始化预设**：
    - Ethereal Style 的 PDF 样式配置（`extensions.zotero.zoterostyle.PDFStyles`）不参与 Zotero 同步，换新设备后默认为空。
-   - 本插件在启动时若检测到已启用 Ethereal Style、且当前设备**尚未选择任何 PDF 样式**，会自动在保留原有内置预设的基础上追加两条预设：
+   - 本插件在启动时若检测到已启用 Ethereal Style，会自动在保留原有预设的基础上补齐两条预设（若尚未存在）：
      - `Everforest 浅`（底色 `#fdf6e3`）
      - `Everforest 深`（深色反色滤镜）
-   - 并根据当前 Zotero 的深浅色自动选中对应预设（新打开的 PDF 立即生效，已打开的 PDF 需关闭重开）。
+   - 若该设备**尚未选择任何 PDF 样式**，会自动按当前 Zotero 深浅色选中对应预设；若已选过其他样式（例如 `☀️`），会保留当前选择不变，仅补齐菜单选项供随时切换（新打开的 PDF 生效，已打开的 PDF 需关闭重开）。
 3. **手动切换 PDF 样式**：
-   - 如果该设备此前已经选过其他样式（例如 `☀️`），本插件不会覆盖你的选择。
-   - 随时可以在 PDF 阅读器顶部工具栏的 **Ethereal Style 样式菜单** 中手动切换为 `Everforest 浅`、`Everforest 深` 或恢复原色 `☀️`。
+   - 随时可以在 PDF 阅读器顶部工具栏的 **Ethereal Style 样式菜单** 中切换为 `Everforest 浅`、`Everforest 深` 或恢复原色 `☀️`。
 4. **关闭自动写入预设**：
    - 打开 Zotero 设置 → 高级 → 配置编辑器（`about:config`）
    - 将 `extensions.zotero.everforest.autoPdfStyle` 设为 `false`

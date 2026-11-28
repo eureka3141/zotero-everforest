@@ -340,35 +340,47 @@ var EverforestTheme = {
         if (!Array.isArray(styles)) {
           return;
         }
-        // 用户已经选过样式（包括 ☀️）就完全不碰
-        if (styles.some(s => s && s.selected)) {
-          Zotero.debug("Everforest: PDF style already selected, skipped");
-          return;
-        }
       }
       else {
         styles = JSON.parse(JSON.stringify(PDF_STYLE_STOCK));
       }
 
+      let hadSelection = styles.some(s => s && s.selected);
+      let changed = false;
+
       let light = styles.find(s => s && s.name === PDF_STYLE_LIGHT);
       if (!light) {
         light = { name: PDF_STYLE_LIGHT, selected: false, color: "#fdf6e3" };
         styles.push(light);
+        changed = true;
       }
       let dark = styles.find(s => s && s.name === PDF_STYLE_DARK);
       if (!dark) {
         dark = { name: PDF_STYLE_DARK, selected: false, css: PDF_STYLE_DARK_CSS };
         styles.push(dark);
+        changed = true;
       }
-      for (let s of styles) {
-        if (s) {
-          s.selected = false;
+
+      if (!hadSelection) {
+        for (let s of styles) {
+          if (s) {
+            s.selected = false;
+          }
         }
+        let target = this.isDarkMode() ? dark : light;
+        target.selected = true;
+        changed = true;
+        Zotero.Prefs.set(PDF_STYLE_PREF, JSON.stringify(styles));
+        Zotero.debug("Everforest: PDF style preset written and selected (" + target.name + ")");
       }
-      let target = this.isDarkMode() ? dark : light;
-      target.selected = true;
-      Zotero.Prefs.set(PDF_STYLE_PREF, JSON.stringify(styles));
-      Zotero.debug("Everforest: PDF style preset written (" + target.name + ")");
+      else if (changed) {
+        // 用户已选过其他样式时不改动当前选中项，仅把 Everforest 预设补进菜单供随时切换
+        Zotero.Prefs.set(PDF_STYLE_PREF, JSON.stringify(styles));
+        Zotero.debug("Everforest: PDF style presets appended (existing selection kept)");
+      }
+      else {
+        Zotero.debug("Everforest: PDF style presets already present, skipped");
+      }
     }
     catch (e) {
       Zotero.logError(e);
