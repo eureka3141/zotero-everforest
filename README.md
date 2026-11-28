@@ -6,6 +6,9 @@
 
 ## 安装与使用
 
+> [!IMPORTANT]
+> **Firefox 用户下载提示**：Firefox 会将 `.xpi` 识别为浏览器扩展安装包，直接左键点击可能导致浏览器卡顿或报错。请在 [Releases 页面](https://github.com/eureka3141/zotero-everforest/releases) **右键点击** `zotero-everforest-*.xpi` → 选择 **“将链接另存为…（Save Link As…）”** 下载到本地，再在 Zotero 中安装。
+
 ### 1. 安装插件
 
 1. 前往本仓库的 [Releases 页面](https://github.com/eureka3141/zotero-everforest/releases) 下载最新版本的 `zotero-everforest-*.xpi`
