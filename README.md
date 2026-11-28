@@ -2,16 +2,16 @@
 
 为 Zotero 7+（兼容至 Zotero 11）提供 [Everforest](https://github.com/sainnhe/everforest)（Medium Light / Medium Dark）配色主题，自动跟随 Zotero 当前的浅色/深色模式（`prefers-color-scheme`）切换。
 
-本插件通过脚本直接将 CSS 作为 `<style>` 注入到 Zotero 主窗口、阅读器外壳及内嵌的 PDF.js 视图中，**不需要**配置 `userChrome.css` / `userContent.css`，也**不需要**开启 `toolkit.legacyUserProfileCustomizations.stylesheets`。
+本插件通过脚本直接将 CSS 作为 `<style>` 注入到 Zotero 主窗口、阅读器外壳及内嵌的 PDF.js 视图中。
 
 ## 安装与使用
 
 ### 1. 安装插件
 
-1. 打开 Zotero → **工具（Tools）** → **插件（Plugins）**
-2. 点击右上角齿轮 → **Install Plugin From File…（从文件安装插件…）**
-3. 选择本仓库中的 `dist/zotero-everforest-1.1.0.xpi`
-4. 安装后立即生效，无需重启 Zotero
+1. 前往本仓库的 [Releases 页面](https://github.com/eureka3141/zotero-everforest/releases) 下载最新版本的 `zotero-everforest-*.xpi`
+2. 打开 Zotero → **工具（Tools）** → **插件（Plugins）**
+3. 点击右上角齿轮 → **Install Plugin From File…（从文件安装插件…）**
+4. 选择下载的 `.xpi` 文件，安装后立即生效，无需重启 Zotero
 
 > 兼容 Zotero 7.0 及以上版本（`strict_max_version` 为 `11.*`），支持 Linux / macOS / Windows。
 >
@@ -66,7 +66,8 @@
 
 ```text
 .
-├── manifest.json         插件清单（含版本与兼容性声明）
+├── manifest.json         插件清单（含版本、兼容性与自动更新地址）
+├── updates.json          Zotero 插件自动更新清单
 ├── bootstrap.js          生命周期管理：主窗口/阅读器/PDF.js iframe 样式注入与卸载清理、Ethereal Style 预设初始化
 ├── prefs.js              默认首选项（extensions.zotero.everforest.autoPdfStyle）
 ├── content/
@@ -78,7 +79,5 @@
 ├── tools/
 │   └── build.py          生成 content/styles.js 并打包 .xpi
 ├── build.sh              构建入口脚本
-└── dist/                 打包输出的 .xpi 文件
+└── dist/                 本地构建输出的 .xpi（不纳入 Git 跟踪，通过 Releases 分发）
 ```
-
-> 注：`manifest.json` 中的 `update_url` 使用 RFC 2606 保留域名 `example.invalid` 占位，用于满足 Zotero 10 本地安装校验（要求该字段非空），不会产生实际网络请求；如需公开发布，请替换为真实的 `updates.json` 地址。

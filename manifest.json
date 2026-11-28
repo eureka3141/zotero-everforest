@@ -10,8 +10,8 @@
   },
   "applications": {
     "zotero": {
-      "id": "everforest-theme@eureka.local",
-      "update_url": "https://example.invalid/everforest/updates.json",
+      "id": "zotero-everforest@eureka3141.github",
+      "update_url": "https://raw.githubusercontent.com/eureka3141/zotero-everforest/main/updates.json",
       "strict_min_version": "7.0",
       "strict_max_version": "11.*"
     }

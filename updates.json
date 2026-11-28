@@ -1,0 +1,18 @@
+{
+  "addons": {
+    "zotero-everforest@eureka3141.github": {
+      "updates": [
+        {
+          "version": "1.1.0",
+          "update_link": "https://github.com/eureka3141/zotero-everforest/releases/download/v1.1.0/zotero-everforest-1.1.0.xpi",
+          "applications": {
+            "zotero": {
+              "strict_min_version": "7.0",
+              "strict_max_version": "11.*"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
