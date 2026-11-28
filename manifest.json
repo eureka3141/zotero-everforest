@@ -1,0 +1,19 @@
+{
+  "manifest_version": 2,
+  "name": "Everforest Theme",
+  "version": "1.1.0",
+  "description": "Everforest color scheme for Zotero's interface and PDF reader chrome. Follows Zotero's light/dark mode automatically.",
+  "author": "eureka",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "everforest-theme@eureka.local",
+      "update_url": "https://example.invalid/everforest/updates.json",
+      "strict_min_version": "7.0",
+      "strict_max_version": "11.*"
+    }
+  }
+}

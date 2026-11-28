@@ -1,0 +1,168 @@
+/* Everforest for Zotero — 主窗口
+ * 只改 Zotero 界面（标题栏、标签栏、工具栏、右键菜单），PDF 阅读器见 reader.css。
+ * 浅色/深色按 prefers-color-scheme 自动切换，跟随 Zotero 自身的主题。
+ */
+
+@media (prefers-color-scheme: light) {
+  :root {
+    /* Everforest Medium Light */
+    --evf-bg: #fdf6e3;
+    --evf-panel: #f4f0d9;
+    --evf-titlebar: #efebd4;
+    --evf-fg: #5c6a72;
+    --evf-border: rgba(92, 106, 114, 0.22);
+    --evf-line: rgba(92, 106, 114, 0.18);
+    --evf-hover: rgba(92, 106, 114, 0.10);
+    --evf-shadow: rgba(45, 53, 59, 0.16);
+
+    /* Zotero 自己的主题变量 */
+    --color-background: #fdf6e3 !important;
+    --material-background: #fdf6e3 !important;
+    --color-sidepane: #f4f0d9 !important;
+    --material-sidepane: #f4f0d9 !important;
+    --color-toolbar: #f4f0d9 !important;
+    --color-tabbar: #efebd4 !important;
+    --color-panedivider: #e6e1c8 !important;
+    --color-border: rgba(92, 106, 114, 0.22) !important;
+    --material-border: 1px solid rgba(92, 106, 114, 0.22) !important;
+    --color-stripe: rgba(92, 106, 114, 0.04) !important;
+    --color-stripe-on-background: #f4f0d9 !important;
+    --color-menu: rgba(244, 240, 217, 0.9) !important;
+    --color-menu-opaque: #f4f0d9 !important;
+
+    --fill-primary: rgba(92, 106, 114, 0.92) !important;
+    --fill-secondary: rgba(92, 106, 114, 0.62) !important;
+    --fill-quarternary: rgba(92, 106, 114, 0.14) !important;
+    --fill-quinary: rgba(92, 106, 114, 0.07) !important;
+
+    --accent-blue: #3a94c5 !important;
+    --color-accent: #3a94c5 !important;
+    --color-accent-text: #fdf6e3 !important;
+    --color-focus-border: #3a94c5 !important;
+    --color-scrollbar: #c9c2a9 !important;
+    --color-scrollbar-hover: #b3ab8e !important;
+
+    /* Firefox 层：标题栏 / 标签栏 / 弹出面板 */
+    --lwt-accent-color: #efebd4 !important;
+    --lwt-accent-color-inactive: #f4f0d9 !important;
+    --lwt-text-color: #5c6a72 !important;
+    --toolbar-bgcolor: #f4f0d9 !important;
+    --toolbar-color: #5c6a72 !important;
+    --toolbarbutton-icon-fill: #5c6a72 !important;
+    --tab-selected-bgcolor: #fdf6e3 !important;
+    --tab-selected-textcolor: #5c6a72 !important;
+    --tabpanel-background-color: #fdf6e3 !important;
+    --arrowpanel-background: #f4f0d9 !important;
+    --arrowpanel-color: #5c6a72 !important;
+    --arrowpanel-border-color: rgba(92, 106, 114, 0.22) !important;
+    --panel-border-color: rgba(92, 106, 114, 0.22) !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Everforest Medium Dark */
+    --evf-bg: #2d353b;
+    --evf-panel: #343f44;
+    --evf-titlebar: #272e33;
+    --evf-fg: #d3c6aa;
+    --evf-border: rgba(211, 198, 170, 0.18);
+    --evf-line: rgba(211, 198, 170, 0.18);
+    --evf-hover: rgba(211, 198, 170, 0.12);
+    --evf-shadow: rgba(0, 0, 0, 0.42);
+
+    --color-background: #2d353b !important;
+    --material-background: #2d353b !important;
+    --color-sidepane: #343f44 !important;
+    --material-sidepane: #343f44 !important;
+    --color-toolbar: #333c43 !important;
+    --color-tabbar: #2d353b !important;
+    --color-panedivider: #475258 !important;
+    --color-border: rgba(211, 198, 170, 0.18) !important;
+    --material-border: 1px solid rgba(211, 198, 170, 0.18) !important;
+    --color-stripe: rgba(211, 198, 170, 0.045) !important;
+    --color-stripe-on-background: #343f44 !important;
+    --color-menu: rgba(52, 63, 68, 0.92) !important;
+    --color-menu-opaque: #343f44 !important;
+
+    --fill-primary: rgba(211, 198, 170, 0.92) !important;
+    --fill-secondary: rgba(211, 198, 170, 0.58) !important;
+    --fill-quarternary: rgba(211, 198, 170, 0.13) !important;
+    --fill-quinary: rgba(211, 198, 170, 0.07) !important;
+
+    --accent-blue: #7fbbb3 !important;
+    --color-accent: #7fbbb3 !important;
+    --color-accent-text: #2d353b !important;
+    --color-focus-border: #7fbbb3 !important;
+    --color-scrollbar: #56635a !important;
+    --color-scrollbar-hover: #6a7a6e !important;
+
+    --lwt-accent-color: #272e33 !important;
+    --lwt-accent-color-inactive: #2d353b !important;
+    --lwt-text-color: #d3c6aa !important;
+    --toolbar-bgcolor: #343f44 !important;
+    --toolbar-color: #d3c6aa !important;
+    --toolbarbutton-icon-fill: #d3c6aa !important;
+    --tab-selected-bgcolor: #2d353b !important;
+    --tab-selected-textcolor: #d3c6aa !important;
+    --tabpanel-background-color: #2d353b !important;
+    --arrowpanel-background: #343f44 !important;
+    --arrowpanel-color: #d3c6aa !important;
+    --arrowpanel-border-color: rgba(211, 198, 170, 0.18) !important;
+    --panel-border-color: rgba(211, 198, 170, 0.18) !important;
+  }
+}
+
+/* 标题栏 / 标签栏：Zotero 自己画的那条灰条 */
+#titlebar, #TabsToolbar, #nav-bar, #PersonalToolbar, .titlebar {
+  background-color: var(--evf-titlebar) !important;
+  color: var(--evf-fg) !important;
+}
+
+window:root[tabsintitlebar] {
+  background-color: var(--evf-titlebar) !important;
+}
+
+#titlebar {
+  border-bottom: 1px solid var(--evf-line) !important;
+}
+
+/* 右键菜单 / 弹出菜单：
+ * menupopup / panel 外壳本身必须保持透明，四周留白 (--panel-shadow-margin) 用于承载阴影；
+ * 背景、边框、圆角和阴影统一画在内部的 ::part(content) 上，避免外圈出现实色矩形块或阴影被裁切。 */
+menupopup, panel {
+  --panel-background: var(--evf-panel) !important;
+  --panel-background-color: var(--evf-panel) !important;
+  --panel-color: var(--evf-fg) !important;
+  --panel-text-color: var(--evf-fg) !important;
+  --panel-border-color: var(--evf-border) !important;
+  --panel-border-radius: 8px !important;
+  --arrowpanel-background: var(--evf-panel) !important;
+  --arrowpanel-color: var(--evf-fg) !important;
+  --arrowpanel-border-color: var(--evf-border) !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  outline: none !important;
+}
+
+menupopup::part(content), panel::part(content) {
+  background-color: var(--evf-panel) !important;
+  color: var(--evf-fg) !important;
+  border: 1px solid var(--evf-border) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 6px 18px var(--evf-shadow) !important;
+}
+
+menuitem, menu {
+  color: var(--evf-fg) !important;
+}
+
+menuitem[_moz-menuactive="true"], menu[_moz-menuactive="true"] {
+  background-color: var(--evf-hover) !important;
+  color: var(--evf-fg) !important;
+}
+
+menuseparator {
+  border-top-color: var(--evf-line) !important;
+}

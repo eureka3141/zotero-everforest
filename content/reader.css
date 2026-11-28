@@ -1,0 +1,61 @@
+/* Everforest for Zotero — PDF 阅读器界面
+ * 只改阅读器自己的 UI（缩略图侧栏、工具栏、页面周围画布）。
+ * PDF 页面本身的底色由 Zotero 的阅读器主题或 Ethereal Style 插件控制，不在这里。
+ */
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --evf-reader-canvas: #efebd4;
+    --evf-reader-sidebar: #e6e2cc;
+    --evf-reader-bg: #fdf6e3;
+    --evf-reader-fg: rgba(92, 106, 114, 0.92);
+    --evf-reader-fg-2: rgba(92, 106, 114, 0.62);
+    --evf-reader-border: rgba(92, 106, 114, 0.22);
+    --evf-reader-accent: #3a94c5;
+
+    --material-background: var(--evf-reader-canvas) !important;
+    --material-sidepane: var(--evf-reader-sidebar) !important;
+    --color-background: var(--evf-reader-bg) !important;
+    --color-sidepane: var(--evf-reader-sidebar) !important;
+    --color-toolbar: var(--evf-reader-canvas) !important;
+    --body-bg-color: var(--evf-reader-canvas) !important;
+    --color-border: var(--evf-reader-border) !important;
+    --fill-primary: var(--evf-reader-fg) !important;
+    --fill-secondary: var(--evf-reader-fg-2) !important;
+    --accent-blue: var(--evf-reader-accent) !important;
+    --color-accent: var(--evf-reader-accent) !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --evf-reader-canvas: #272e33;
+    --evf-reader-sidebar: #2f383e;
+    --evf-reader-bg: #2d353b;
+    --evf-reader-fg: rgba(211, 198, 170, 0.92);
+    --evf-reader-fg-2: rgba(211, 198, 170, 0.58);
+    --evf-reader-border: rgba(211, 198, 170, 0.18);
+    --evf-reader-accent: #7fbbb3;
+
+    --material-background: var(--evf-reader-canvas) !important;
+    --material-sidepane: var(--evf-reader-sidebar) !important;
+    --color-background: var(--evf-reader-bg) !important;
+    --color-sidepane: var(--evf-reader-sidebar) !important;
+    --color-toolbar: var(--evf-reader-canvas) !important;
+    --body-bg-color: var(--evf-reader-canvas) !important;
+    --color-border: var(--evf-reader-border) !important;
+    --fill-primary: var(--evf-reader-fg) !important;
+    --fill-secondary: var(--evf-reader-fg-2) !important;
+    --accent-blue: var(--evf-reader-accent) !important;
+    --color-accent: var(--evf-reader-accent) !important;
+  }
+}
+
+#sidebarContainer, #sidebarContent {
+  background-color: var(--evf-reader-sidebar) !important;
+}
+
+/* PDF.js viewer iframe 的页面外围画布（不动 .page / .canvasWrapper / canvas） */
+html, body, #outerContainer, #mainContainer, #viewerContainer, .pdfViewer, #viewer {
+  background-color: var(--evf-reader-canvas) !important;
+}
